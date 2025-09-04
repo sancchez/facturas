@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Facturas - ACUEDUCTO ASOMIELRODAS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .form-section {
+            background: #e8f4fd;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #b3d9f2;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #2c5282;
+        }
+        select, input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .btn {
+            background: #2c5282;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+        }
+        .btn:hover {
+            background: #2a4d7a;
+        }
+        
+        /* Estilos de la factura que replica la imagen */
+        .factura-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto;
+            background: white;
+            border: 2px solid #2c5282;
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+        }
+        
+        .factura-header {
+            background: #2c5282;
+            color: white;
+            padding: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .company-info {
+            flex: 1;
+        }
+        
+        .company-name {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+        
+        .company-details {
+            font-size: 9px;
+            line-height: 1.2;
+        }
+        
+        .invoice-info {
+            text-align: right;
+            font-size: 10px;
+        }
+        
+        .invoice-title {
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .factura-body {
+            padding: 0;
+        }
+        
+        .info-section {
+            display: flex;
+            border-bottom: 1px solid #ccc;
+        }
+        
+        .left-info {
+            flex: 1;
+            padding: 8px;
+            border-right: 1px solid #ccc;
+        }
+        
+        .right-info {
+            width: 200px;
+            padding: 8px;
+        }
+        
+        .customer-data {
+            margin-bottom: 8px;
+        }
+        
+        .customer-data strong {
+            color: #2c5282;
+        }
+        
+        .consumption-chart {
+            background: #f8f9fa;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        
+        .chart-bars {
+            display: flex;
+            justify-content: space-around;
+            align-items: end;
+            height: 60px;
+            margin: 10px 0;
+        }
+        
+        .bar {
+            width: 20px;
+            background: #4a90e2;
+            margin: 0 2px;
+            position: relative;
+        }
+        
+        .bar.current {
+            background: #2c5282;
+        }
+        
+        .services-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+        
+        .services-table th {
+            background: #2c5282;
+            color: white;
+            padding: 6px;
+            font-size: 10px;
+            text-align: center;
+        }
+        
+        .services-table td {
+            padding: 4px 6px;
+            border: 1px solid #ccc;
+            font-size: 10px;
+            text-align: right;
+        }
+        
+        .services-table td:first-child {
+            text-align: left;
+        }
+        
+        .total-section {
+            background: #f8f9fa;
+            padding: 10px;
+            border-top: 2px solid #2c5282;
+            text-align: center;
+        }
+        
+        .total-amount {
+            font-size: 16px;
+            font-weight: bold;
+            color: #2c5282;
+        }
+        
+        .payment-info {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px;
+            background: #f0f8ff;
+            border-top: 1px solid #ccc;
+            font-size: 10px;
+        }
+        
+        .barcode-section {
+            text-align: center;
+            padding: 10px;
+            border-top: 1px solid #ccc;
+        }
+        
+        .barcode {
+            font-family: 'Courier New', monospace;
+            font-size: 24px;
+            letter-spacing: 2px;
+            margin: 5px 0;
+        }
+        
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        
+        .success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        
+        .error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        
+        @media print {
+            body { margin: 0; padding: 0; }
+            .container { box-shadow: none; }
+            .form-section { display: none; }
+            .btn { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-section">
+            <h2 style="color: #2c5282; text-align: center; margin-bottom: 20px;">🧾 Generador de Facturas - ACUEDUCTO ASOMIELRODAS</h2>
+            
+            <form id="facturaForm">
+                <div class="form-group">
+                    <label for="cliente">Cliente:</label>
+                    <select id="cliente" required>
+                        <option value="">Seleccionar cliente...</option>
+                        <option value="1">CORPORACION S.A.S - RURAL</option>
+                        <option value="2">MARIA GONZALEZ - RESIDENCIAL ESTRATO 2</option>
+                        <option value="3">CARLOS RODRIGUEZ - RESIDENCIAL ESTRATO 3</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="lectura">Lectura Actual del Medidor:</label>
+                    <input type="number" id="lectura" required min="0" placeholder="Ejemplo: 300537">
+                </div>
+                
+                <div class="form-group">
+                    <label for="periodo">Período de Facturación:</label>
+                    <input type="month" id="periodo" required>
+                </div>
+                
+                <button type="submit" class="btn">🔄 Generar Factura</button>
+                <button type="button" class="btn" onclick="verFacturas()">📋 Ver Facturas</button>
+                <button type="button" class="btn" onclick="limpiar()">🗑️ Limpiar Datos</button>
+            </form>
+        </div>
+        
+        <div id="resultado"></div>
+    </div>
+    
+    <script>
+        // Base de datos simulada
+        const clientes = {
+            1: { 
+                nombre: "CORPORACION S.A.S", 
+                tipo: "RURAL", 
+                estrato: 0, 
+                lectura_anterior: 300337, 
+                codigo_suscriptor: "3001-8710",
+                direccion: "VEREDA SUPERMERCADO PUBLICOS SERVICIOS",
+                telefono: "604-4958535-3058814"
+            },
+            2: { 
+                nombre: "MARIA GONZALEZ", 
+                tipo: "RESIDENCIAL ESTRATO 2", 
+                estrato: 2, 
+                lectura_anterior: 285, 
+                codigo_suscriptor: "2507-3058368",
+                direccion: "CALLE 45 # 23-15",
+                telefono: "604-2345678"
+            },
+            3: { 
+                nombre: "CARLOS RODRIGUEZ", 
+                tipo: "RESIDENCIAL ESTRATO 3", 
+                estrato: 3, 
+                lectura_anterior: 420, 
+                codigo_suscriptor: "3001-5647",
+                direccion: "CARRERA 12 # 34-56",
+                telefono: "604-3456789"
+            }
+        };
+        
+        const servicios = [
+            { nombre: "Cargo Fijo Acueducto", precio: 16574.26, unidad: "1" },
+            { nombre: "Consumo Acueducto Básico", precio: 2703.04, unidad: "m3" },
+            { nombre: "Consumo Acueducto Complementario", precio: 2703.04, unidad: "m3" },
+            { nombre: "Consumo Acueducto Suntuario", precio: 5703.04, unidad: "m3" },
+            { nombre: "Cargo Fijo Alcantarillado", precio: 8287.13, unidad: "1" },
+            { nombre: "Consumo Alcantarillado", precio: 1351.52, unidad: "m3" },
+            { nombre: "Ajuste a la Centena", precio: 47.00, unidad: "1" },
+            { nombre: "Subsidio Otros", precio: -47.00, unidad: "1" }
+        ];
+        
+        // Inicializar formulario
+        document.addEventListener('DOMContentLoaded', function() {
+            const ahora = new Date();
+            const periodo = ahora.getFullYear() + '-' + String(ahora.getMonth() + 1).padStart(2, '0');
+            document.getElementById('periodo').value = periodo;
+        });
+        
+        // Manejar envío del formulario
+        document.getElementById('facturaForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const clienteId = document.getElementById('cliente').value;
+            const lectura = parseFloat(document.getElementById('lectura').value);
+            const periodo = document.getElementById('periodo').value;
+            
+            if (!clienteId || !lectura || !periodo) {
+                mostrarError('Por favor completa todos los campos');
+                return;
+            }
+            
+            const cliente = clientes[clienteId];
+            const consumo = lectura - cliente.lectura_anterior;
+            
+            if (consumo < 0) {
+                mostrarError('La lectura actual no puede ser menor que la anterior (' + cliente.lectura_anterior + ')');
+                return;
+            }
+            
+            generarFactura(cliente, consumo, periodo, lectura);
+        });
+        
+        function generarFactura(cliente, consumo, periodo, lectura) {
+            const codigo = '2507305' + Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+            const fecha = new Date();
+            const fechaVencimiento = new Date(fecha.getTime() + (30 * 24 * 60 * 60 * 1000));
+            
+            let subtotal = 0;
+            let subsidioTotal = 0;
+            let detalles = [];
+            
+            // Calcular servicios
+            servicios.forEach(servicio => {
+                let cantidad = 1;
+                let valor = servicio.precio;
+                
+                if (servicio.nombre.includes('Consumo') && !servicio.nombre.includes('Fijo')) {
+                    if (servicio.nombre.includes('Básico')) {
+                        cantidad = Math.min(consumo, 20);
+                    } else if (servicio.nombre.includes('Complementario')) {
+                        cantidad = Math.max(0, Math.min(consumo - 20, 10));
+                    } else if (servicio.nombre.includes('Suntuario')) {
+                        cantidad = Math.max(0, consumo - 30);
+                    } else {
+                        cantidad = consumo;
+                    }
+                }
+                
+                let subtotalServicio = cantidad * valor;
+                let subsidio = 0;
+                
+                // Aplicar subsidios según estrato
+                if (cliente.estrato === 1 && !servicio.nombre.includes('Subsidio')) {
+                    subsidio = subtotalServicio * 0.7;
+                } else if (cliente.estrato === 2 && !servicio.nombre.includes('Subsidio')) {
+                    subsidio = subtotalServicio * 0.4;
+                } else if (cliente.estrato === 3 && !servicio.nombre.includes('Subsidio')) {
+                    subsidio = subtotalServicio * 0.15;
+                }
+                
+                let totalServicio = subtotalServicio - subsidio;
+                
+                if (cantidad > 0 || servicio.nombre.includes('Fijo') || servicio.nombre.includes('Ajuste') || servicio.nombre.includes('Subsidio')) {
+                    detalles.push({
+                        servicio: servicio.nombre,
+                        cantidad: cantidad,
+                        precio: valor,
+                        subtotal: subtotalServicio,
+                        subsidio: subsidio,
+                        total: totalServicio
+                    });
+                    
+                    subtotal += subtotalServicio;
+                    subsidioTotal += subsidio;
+                }
+            });
+            
+            const total = subtotal - subsidioTotal;
+            
+            const factura = {
+                codigo: codigo,
+                cliente: cliente,
+                periodo: periodo,
+                consumo: consumo,
+                lectura_anterior: cliente.lectura_anterior,
+                lectura_actual: lectura,
+                detalles: detalles,
+                subtotal: subtotal,
+                subsidio: subsidioTotal,
+                total: total,
+                fecha: fecha.toLocaleDateString('es-CO'),
+                fecha_vencimiento: fechaVencimiento.toLocaleDateString('es-CO'),
+                fecha_suspension: new Date(fechaVencimiento.getTime() + (15 * 24 * 60 * 60 * 1000)).toLocaleDateString('es-CO')
+            };
+            
+            // Guardar en localStorage
+            const facturas = JSON.parse(localStorage.getItem('facturas') || '[]');
+            facturas.push(factura);
+            localStorage.setItem('facturas', JSON.stringify(facturas));
+            
+            // Actualizar lectura anterior del cliente
+            clientes[Object.keys(clientes).find(k => clientes[k].nombre === cliente.nombre)].lectura_anterior = lectura;
+            
+            mostrarFactura(factura);
+        }
+        
+        function mostrarFactura(factura) {
+            const consumoHistorico = [35, 38, 32, 41, 39, 36, 42, factura.consumo];
+            const barrasHTML = consumoHistorico.map((valor, index) => {
+                const altura = (valor / Math.max(...consumoHistorico)) * 50;
+                const esCorriente = index === consumoHistorico.length - 1;
+                return `<div class="bar ${esCorriente ? 'current' : ''}" style="height: ${altura}px;"></div>`;
+            }).join('');
+            
+            document.getElementById('resultado').innerHTML = `
+                <div class="result success">
+                    <h3>✅ Factura Generada Exitosamente</h3>
+                    <p><strong>Código:</strong> ${factura.codigo}</p>
+                    <p><strong>Total a Pagar:</strong> $${factura.total.toLocaleString('es-CO')}</p>
+                    <button class="btn" onclick="imprimirFactura('${factura.codigo}')">🖨️ Imprimir</button>
+                    <button class="btn" onclick="location.reload()">🔄 Nueva Factura</button>
+                </div>
+                
+                <div class="factura-container" id="factura-${factura.codigo}">
+                    <div class="factura-header">
+                        <div class="company-info">
+                            <div class="company-name">ACUEDUCTO ASOMIELRODAS</div>
+                            <div class="company-details">
+                                ENVIGADO - ANTIOQUIA<br>
+                                Email: asomielrodas@gmail.com<br>
+                                NIT: 900-456777-7 TEL: 604-4958535-3058814<br>
+                                FECHA FACTURA: ${factura.fecha}
+                            </div>
+                        </div>
+                        <div class="invoice-info">
+                            <div class="invoice-title">FACTURA DEL MES: JULIO DE 2025</div>
+                            <div>FACTURA DE SERVICIOS PUBLICOS:</div>
+                            <div style="font-size: 14px; font-weight: bold; margin: 5px 0;">${factura.codigo}</div>
+                            <div>SALDO A PAGAR: <span style="font-size: 14px; font-weight: bold;">$${factura.total.toLocaleString('es-CO')}</span></div>
+                            <div style="font-size: 9px; margin-top: 5px;">
+                                Código del Suscriptor: ${factura.cliente.codigo_suscriptor}<br>
+                                Fecha de Pago Oportuno: ${factura.fecha_vencimiento}<br>
+                                Fecha de Corte por Suspensión: ${factura.fecha_suspension}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="factura-body">
+                        <div class="info-section">
+                            <div class="left-info">
+                                <div class="customer-data">
+                                    <strong>Datos del usuario</strong><br>
+                                    <strong>${factura.cliente.nombre}</strong><br>
+                                    ${factura.cliente.tipo}<br><br>
+                                    
+                                    <strong>Uso y Estrato:</strong> ${factura.cliente.tipo}<br>
+                                    <strong>Comercial CATEGORIA UNICA:</strong> NUMERO<br><br>
+                                    
+                                    <strong>TELEFONO:</strong> ${factura.cliente.telefono}<br>
+                                    <strong>Comercial:</strong> RURAL ${factura.cliente.codigo_suscriptor}
+                                </div>
+                            </div>
+                            <div class="right-info">
+                                <div style="text-align: center; margin-bottom: 10px;">
+                                    <strong>Datos del Consumo</strong>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <span><strong>LECTURA ACTUAL:</strong></span>
+                                    <span>${factura.lectura_actual}</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <span><strong>LECTURA ANTERIOR:</strong></span>
+                                    <span>${factura.lectura_anterior}</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                    <span><strong>Estado de Lectura:</strong></span>
+                                    <span>Lectura Correcta</span>
+                                </div>
+                                
+                                <div class="consumption-chart">
+                                    <div style="font-size: 10px; margin-bottom: 5px;">Histórico de Consumo (m³)</div>
+                                    <div class="chart-bars">${barrasHTML}</div>
+                                    <div style="font-size: 9px;">Promedio m3: ${Math.round(consumoHistorico.reduce((a,b) => a+b) / consumoHistorico.length)} | Consumo M3: ${factura.consumo}</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <table class="services-table">
+                            <thead>
+                                <tr>
+                                    <th>DESCRIPCIÓN</th>
+                                    <th>CANT.</th>
+                                    <th>VR UNITARIO TARIFA</th>
+                                    <th>COSTO</th>
+                                    <th>METROS</th>
+                                    <th>% Subsidio ESTRATO</th>
+                                    <th>SUBTOTAL</th>
+                                    <th>SALDO</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${factura.detalles.map(detalle => `
+                                    <tr>
+                                        <td style="text-align: left;">${detalle.servicio}</td>
+                                        <td>${detalle.cantidad.toFixed(2)}</td>
+                                        <td>$${detalle.precio.toLocaleString('es-CO')}</td>
+                                        <td>$${detalle.subtotal.toLocaleString('es-CO')}</td>
+                                        <td>${detalle.servicio.includes('Consumo') ? detalle.cantidad.toFixed(2) : '-'}</td>
+                                        <td>${detalle.subsidio > 0 ? '$' + detalle.subsidio.toLocaleString('es-CO') : '-'}</td>
+                                        <td>$${detalle.subtotal.toLocaleString('es-CO')}</td>
+                                        <td>$${detalle.total.toLocaleString('es-CO')}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                        
+                        <div class="total-section">
+                            <div style="font-size: 14px; font-weight: bold; margin-bottom: 5px;">TOTAL FACTURA LIQUIDACION MES</div>
+                            <div class="total-amount">$${factura.total.toLocaleString('es-CO')}</div>
+                        </div>
+                        
+                        <div class="payment-info">
+                            <div>
+                                <strong>ULTIMO PAGO REALIZADO</strong><br>
+                                Fecha: 25-JUN-2025<br>
+                                Valor: $310,800
+                            </div>
+                            <div>
+                                <strong>OBSERVACIONES Y ACLARACIONES:</strong><br>
+                                TRANSFERIR O CONSIGNAR A BANCOLOMBIA CUENTA AHORROS 019 740 486 51<br>
+                                SE DEBE REPORTAR SIEMPRE EL PAGO AL FIJO 604 4958535 WHATSAPP 301 589 51 84
+                            </div>
+                        </div>
+                        
+                        <div style="border-top: 1px solid #ccc; padding: 10px; font-size: 10px;">
+                            <div style="display: flex; justify-content: space-between;">
+                                <div>
+                                    <strong>DESPRENDIBLE PARA EL CLIENTE</strong><br><br>
+                                    <strong>FACTURA DEL MES: JULIO DE 2025</strong><br>
+                                    <strong>NUMERO DE RECIBO: ${factura.codigo}</strong><br><br>
+                                    <strong>CONSUMO DEL: AEC CORPORACION S.A.S</strong><br>
+                                    <strong>DEL 5 AL 5 DE JUNIO</strong>
+                                </div>
+                                <div style="text-align: center;">
+                                    <strong>ACUEDUCTO ASOMIELRODAS</strong><br>
+                                    <strong>ENVIGADO - ANTIOQUIA</strong><br>
+                                    <strong>NIT: 900-456777-7</strong><br><br>
+                                    <strong>SALDO A PAGAR: $${factura.total.toLocaleString('es-CO')}</strong><br><br>
+                                    Pague antes del: ${factura.fecha_vencimiento}<br>
+                                    Fecha de Suspensión: ${factura.fecha_suspension}
+                                </div>
+                                <div style="text-align: right;">
+                                    <div style="transform: rotate(90deg); margin-top: 30px;">▲</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="barcode-section">
+                            <div class="barcode">||||| |||| | ||| || ||||| ||| ACUEDUCTO ASOMIELRODAS</div>
+                            <div style="font-size: 9px;">CODIGO DE BARRAS PARA BANCOS Y CORRESPONSALES BANCARIOS</div>
+                            <div style="font-size: 8px; margin-top: 5px;">
+                                (415)7709300000000000(8020)${factura.codigo}(3900)${Math.floor(factura.total * 100).toString().padStart(10, '0')}(96)${factura.fecha_vencimiento.replace(/\//g, '')}
+                            </div>
+                            <div style="font-size: 8px; margin-top: 10px;">
+                                FECHA DE IMPRESION 16/07/2025<br>
+                                LA FACTURA PRESENTA DEFECTO EJECUTIVO AL VENCIMIENTO DEL ARTICULO 136 DE LEY 142 DE 1994 MODIFICADO POR EL ARTICULO 19 DE LA LEY 689 DE 2001<br>
+                                DE CONFORMIDAD CON EL DECRETO 2150 DE 1995, LA FIRMA MECANICA QUE APARECE A CONTINUACION, TIENE VALIDEZ PARA TODOS LOS EFECTOS LEGALES.<br>
+                                Luis Felipe Mesa - Representante Legal Acueducto Multiveredal de Miel Felipe Naranjo
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function mostrarError(mensaje) {
+            document.getElementById('resultado').innerHTML = `
+                <div class="result error">
+                    <h3>❌ Error</h3>
+                    <p>${mensaje}</p>
+                    <button class="btn" onclick="document.getElementById('resultado').innerHTML = ''">Cerrar</button>
+                </div>
+            `;
+        }
+        
+        function verFacturas() {
+            const facturas = JSON.parse(localStorage.getItem('facturas') || '[]');
+            if (facturas.length === 0) {
+                mostrarError('No hay facturas generadas');
+                return;
+            }
+            
+            document.getElementById('resultado').innerHTML = `
+                <div class="result">
+                    <h3>📋 Facturas Generadas (${facturas.length})</h3>
+                    ${facturas.map(f => `
+                        <div style="background: #f8f9fa; padding: 10px; margin: 10px 0; border-radius: 5px; border: 1px solid #ddd;">
+                            <strong>${f.codigo}</strong> - ${f.cliente.nombre}<br>
+                            <small>${f.periodo} | Consumo: ${f.consumo} m³ | Total: $${f.total.toLocaleString('es-CO')}</small><br>
+                            <button class="btn" onclick="mostrarFacturaGuardada('${f.codigo}')">Ver Factura</button>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+        
+        function mostrarFacturaGuardada(codigo) {
+            const facturas = JSON.parse(localStorage.getItem('facturas') || '[]');
+            const factura = facturas.find(f => f.codigo === codigo);
+            
+            if (!factura) {
+                mostrarError('Factura no encontrada');
+                return;
+            }
+            
+            mostrarFactura(factura);
+        }
+        
+        function limpiar() {
+            if (confirm('¿Estás seguro de que deseas eliminar todas las facturas generadas?')) {
+                localStorage.removeItem('facturas');
+                document.getElementById('resultado').innerHTML = `
+                    <div class="result success">
+                        <h3>✅ Datos Eliminados</h3>
+                        <p>Todas las facturas han sido eliminadas correctamente.</p>
+                    </div>
+                `;
+            }
+        }
+        
+        function imprimirFactura(codigo) {
+            const facturaElement = document.getElementById(`factura-${codigo}`);
+            if (!facturaElement) {
+                alert('No se pudo encontrar la factura para imprimir');
+                return;
+            }
+            
+            const ventanaImpresion = window.open('', '_blank', 'width=800,height=600');
+            ventanaImpresion.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Factura ${codigo}</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; }
+                        ${document.querySelector('style').innerHTML}
+                        .btn { display: none; }
+                        .form-section { display: none; }
+                        .result { display: none; }
+                    </style>
+                </head>
+                <body>
+                    ${facturaElement.outerHTML}
+                    <script>
+                        window.onload = function() {
+                            window.print();
+                        }
+                    </script>
+                </body>
+                </html>
+            `);
+            ventanaImpresion.document.close();
+        }
+    </script>
+</body>
+</html>

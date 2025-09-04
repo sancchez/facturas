@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧾 Generador de Facturas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .form-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        select, input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+        
+        .result-section {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #3498db;
+        }
+        
+        .success {
+            background: #d4edda;
+            border-left-color: #27ae60;
+            color: #155724;
+        }
+        
+        .error {
+            background: #f8d7da;
+            border-left-color: #e74c3c;
+            color: #721c24;
+        }
+        
+        .factura-preview {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px solid #ddd;
+        }
+        
+        .cliente-info {
+            background: #e8f4fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧾 Generador de Facturas</h1>
+            <p>Sistema funcional de generación de facturas</p>
+        </div>
+        
+        <div class="content">
+            <div class="form-section">
+                <h3>📋 Generar Nueva Factura</h3>
+                <form id="facturaForm">
+                    <div class="form-group">
+                        <label for="cliente">Cliente:</label>
+                        <select id="cliente" name="cliente_id" required>
+                            <option value="">Seleccionar cliente...</option>
+                        </select>
+                        <div id="clienteInfo" class="cliente-info"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="lecturaActual">Lectura Actual del Medidor:</label>
+                        <input type="number" id="lecturaActual" name="lectura_actual" required min="0" placeholder="Ej: 1450">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="periodo">Período:</label>
+                        <input type="month" id="periodo" name="periodo" required>
+                    </div>
+                    
+                    <button type="submit" class="btn" id="generarBtn">
+                        🔄 Generar Factura
+                    </button>
+                    <button type="button" class="btn" onclick="mostrarFacturas()">
+                        📋 Ver Facturas
+                    </button>
+                    <button type="button" class="btn" onclick="limpiarDatos()">
+                        🗑️ Limpiar Datos
+                    </button>
+                </form>
+            </div>
+            
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Generando factura...</p>
+            </div>
+            
+            <div id="resultado"></div>
+        </div>
+    </div>
+    
+    <script>
+        // Base de datos simulada
+        const baseDatos = {
+            clientes: [
+                {
+                    id: 1,
+                    nombre: "María González Pérez",
+                    direccion: "Calle 123 #45-67",
+                    telefono: "300-123-4567",
+                    tipo_usuario: "Residencial",
+                    estrato: 3,
+                    numero_cuenta: "1001234567",
+                    lectura_anterior: 1200
+                },
+                {
+                    id: 2,
+                    nombre: "Carlos Rodríguez López",
+                    direccion: "Carrera 89 #12-34",
+                    telefono: "310-987-6543",
+                    tipo_usuario: "Residencial",
+                    estrato: 2,
+                    numero_cuenta: "1002345678",
+                    lectura_anterior: 980
+                },
+                {
+                    id: 3,
+                    nombre: "Supermercado El Ahorro S.A.S",
+                    direccion: "Calle 25 #30-45",
+                    telefono: "350-111-2222",
+                    tipo_usuario: "Comercial",
+                    estrato: 0,
+                    numero_cuenta: "2001111111",
+                    lectura_anterior: 2800
+                }
+            ],
+            servicios: [
+                { id: 1, nombre: "Acueducto", valor_unitario: 2850.00, unidad_medida: "m³" },
+                { id: 2, nombre: "Alcantarillado", valor_unitario: 1425.00, unidad_medida: "m³" },
+                { id: 3, nombre: "Aseo", valor_unitario: 15000.00, unidad_medida: "Fijo" }
+            ]
+        };
+        
+        // Funciones de utilidad
+        function generarCodigo() {
+            const fecha = new Date();
+            const año = fecha.getFullYear().toString().substr(-2);
+            const mes = String(fecha.getMonth() + 1).padStart(2, '0');
+            const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+            return `FAC${año}${mes}${random}`;
+        }
+        
+        function calcularSubsidio(estrato, subtotal) {
+            const subsidios = { 1: 0.70, 2: 0.40, 3: 0.15, 4: 0.00, 5: 0.00, 6: 0.00 };
+            return subtotal * (subsidios[estrato] || 0);
+        }
+        
+        function formatearMoneda(valor) {
+            return new Intl.NumberFormat('es-CO', {
+                style: 'currency',
+                currency: 'COP',
+                minimumFractionDigits: 0
+            }).format(valor);
+        }
+        
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            cargarClientes();
+            
+            const ahora = new Date();
+            const periodo = ahora.getFullYear() + '-' + String(ahora.getMonth() + 1).padStart(2, '0');
+            document.getElementById('periodo').value = periodo;
+        });
+        
+        function cargarClientes() {
+            const select = document.getElementById('cliente');
+            baseDatos.clientes.forEach(cliente => {
+                const option = document.createElement('option');
+                option.value = cliente.id;
+                option.textContent = `${cliente.nombre} (${cliente.tipo_usuario} - Estrato ${cliente.estrato})`;
+                option.dataset.cliente = JSON.stringify(cliente);
+                select.appendChild(option);
+            });
+        }
+        
+        // Mostrar información del cliente
+        document.getElementById('cliente').addEventListener('change', function() {
+            const clienteInfo = document.getElementById('clienteInfo');
+            
+            if (this.value) {
+                const cliente = JSON.parse(this.selectedOptions[0].dataset.cliente);
+                clienteInfo.innerHTML = `
+                    <strong>Información del Cliente:</strong><br>
+                    <strong>Tipo:</strong> ${cliente.tipo_usuario}<br>
+                    <strong>Estrato:</strong> ${cliente.estrato}<br>
+                    <strong>Cuenta:</strong> ${cliente.numero_cuenta}<br>
+                    <strong>Lectura Anterior:</strong> ${cliente.lectura_anterior} m³
+                `;
+                clienteInfo.style.display = 'block';
+            } else {
+                clienteInfo.style.display = 'none';
+            }
+        });
+        
+        // Manejar envío del formulario
+        document.getElementById('facturaForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
+            
+            // Validaciones
+            if (!data.cliente_id) {
+                mostrarError('Por favor selecciona un cliente');
+                return;
+            }
+            
+            if (!data.lectura_actual || data.lectura_actual <= 0) {
+                mostrarError('Por favor ingresa una lectura actual válida');
+                return;
+            }
+            
+            // Mostrar loading
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('generarBtn').disabled = true;
+            document.getElementById('resultado').innerHTML = '';
+            
+            // Procesar
+            setTimeout(() => {
+                try {
+                    const resultado = generarFactura(data);
+                    mostrarExito(resultado);
+                } catch (error) {
+                    mostrarError(error.message);
+                } finally {
+                    document.getElementById('loading').style.display = 'none';
+                    document.getElementById('generarBtn').disabled = false;
+                }
+            }, 1000);
+        });
+        
+        function generarFactura(data) {
+            const cliente = baseDatos.clientes.find(c => c.id == data.cliente_id);
+            if (!cliente) throw new Error('Cliente no encontrado');
+            
+            const lecturaActual = parseFloat(data.lectura_actual);
+            const consumo = lecturaActual - cliente.lectura_anterior;
+            
+            if (consumo < 0) {
+                throw new Error('La lectura actual no puede ser menor que la anterior');
+            }
+            
+            const factura = {
+                id: Date.now(),
+                codigo: generarCodigo(),
+                numero_factura: String(Date.now()).substr(-8),
+                cliente_id: cliente.id,
+                cliente_nombre: cliente.nombre,
+                periodo: data.periodo,
+                fecha_emision: new Date().toISOString(),
+                consumo_total: consumo,
+                estado: 'Pendiente',
+                detalles: [],
+                subtotal: 0,
+                subsidio: 0,
+                total: 0
+            };
+            
+            let subtotalGeneral = 0;
+            let subsidioGeneral = 0;
+            
+            baseDatos.servicios.forEach(servicio => {
+                let cantidad = servicio.nombre === 'Aseo' ? 1 : consumo;
+                let subtotal = cantidad * servicio.valor_unitario;
+                let subsidio = calcularSubsidio(cliente.estrato, subtotal);
+                let total = subtotal - subsidio;
+                
+                factura.detalles.push({
+                    servicio_nombre: servicio.nombre,
+                    cantidad: cantidad,
+                    valor_unitario: servicio.valor_unitario,
+                    subtotal: subtotal,
+                    subsidio: subsidio,
+                    total: total
+                });
+                
+                subtotalGeneral += subtotal;
+                subsidioGeneral += subsidio;
+            });
+            
+            factura.subtotal = subtotalGeneral;
+            factura.subsidio = subsidioGeneral;
+            factura.total = subtotalGeneral - subsidioGeneral;
+            
+            // Guardar en localStorage
+            const facturas = JSON.parse(localStorage.getItem('facturas') || '[]');
+            facturas.push(factura);
+            localStorage.setItem('facturas', JSON.stringify(facturas));
+            
+            return { factura, cliente };
+        }
+        
+        function mostrarExito(result) {
+            const factura = result.factura;
+            document.getElementById('resultado').innerHTML = `
+                <div class="result-section success">
+                    <h3>✅ Factura Generada Exitosamente</h3>
+                    <div class="factura-preview">
+                        <h4>📄 Factura ${factura.codigo}</h4>
+                        <p><strong>Número:</strong> ${factura.numero_factura}</p>
+                        <p><strong>Cliente:</strong> ${factura.cliente_nombre}</p>
+                        <p><strong>Consumo:</strong> ${factura.consumo_total.toFixed(2)} m³</p>
+                        <p><strong>Subtotal:</strong> ${formatearMoneda(factura.subtotal)}</p>
+                        <p><strong>Subsidio:</strong> ${formatearMoneda(factura.subsidio)}</p>
+                        <p><strong>Total a Pagar:</strong> <strong>${formatearMoneda(factura.total)}</strong></p>
+                        <p><strong>Estado:</strong> ${factura.estado}</p>
+                        
+                        <h5>Detalles de Servicios:</h5>
+                        ${factura.detalles.map(detalle => `
+                            <p>• ${detalle.servicio_nombre}: ${detalle.cantidad.toFixed(2)} × ${formatearMoneda(detalle.valor_unitario)} = ${formatearMoneda(detalle.total)}</p>
+                        `).join('')}
+                    </div>
+                    <div>
+                        <button class="btn" onclick="verFacturaCompleta('${factura.codigo}')">
+                            👁️ Ver Factura Completa
+                        </button>
+                        <button class="btn" onclick="location.reload()">
+                            🔄 Nueva Factura
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function mostrarError(mensaje) {
+            document.getElementById('resultado').innerHTML = `
+                <div class="result-section error">
+                    <h3>❌ Error</h3>
+                    <p>${mensaje}</p>
+                    <button class="btn" onclick="document.getElementById('resultado').innerHTML = ''">
+                        🔄 Intentar de Nuevo
+                    </button>
+                </div>
+            `;
+        }
+        
+        function mostrarFacturas() {
+            const facturas = JSON.parse(localStorage.getItem('facturas') || '[]');
+            if (facturas.length === 0) {
+                mostrarError('No hay facturas generadas aún');
+                return;
+            }
+            
+            document.getElementById('resultado').innerHTML = `
+                <div class="result-section">
+                    <h3>📋 Facturas Generadas (${facturas.length})</h3>
+                    ${facturas.map(factura => `
+                        <div class="factura-preview">
+                            <strong>${factura.codigo}</strong> - ${factura.cliente_nombre}<br>
+                            Período: ${factura.periodo} | Total: ${formatearMoneda(factura.total)}
+                            <button class="btn" onclick="verFacturaCompleta('${factura.codigo}')" style="margin-left: 10px; padding: 8px 15px; font-size: 14px;">
+                                Ver
+                            </button>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+        
+        function limpiarDatos() {
+            if (confirm('¿Eliminar todas las facturas generadas?')) {
+                localStorage.removeItem('facturas');
+                document.getElementById('resultado').innerHTML = `
+                    <div class="result-section success">
+                        <h3>✅ Datos Eliminados</h3>
+                        <p>Todas las facturas han sido eliminadas.</p>
+                    </div>
+                `;
+            }
+        }
+        
+        function verFacturaCompleta(codigo) {
+            const facturas = JSON.parse(localStorage.getItem('facturas') || '[]');
+            const factura = facturas.find(f => f.codigo === codigo);
+            
+            if (!factura) {
+                alert('Factura no encontrada');
+                return;
+            }
+            
+            const cliente = baseDatos.clientes.find(c => c.id == factura.cliente_id);
+            
+            const ventana = window.open('', '_blank', 'width=800,height=600,scrollbars=yes');
+            ventana.document.write(`
+                <!DOCTYPE html>
+                <html lang="es">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>Factura ${factura.codigo}</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }
+                        .header { text-align: center; border-bottom: 2px solid #333; padding-bottom: 20px; margin-bottom: 20px; }
+                        .info-section { background: #f5f5f5; padding: 15px; margin-bottom: 20px; border-radius: 5px; }
+                        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+                        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+                        th { background: #f0f0f0; }
+                        .total { text-align: right; font-size: 1.2em; font-weight: bold; margin-top: 20px; }
+                        @media print { .no-print { display: none; } }
+                    </style>
+                </head>
+                <body>
+                    <div class="header">
+                        <h1>Empresa de Servicios Públicos</h1>
+                        <p>NIT: 900123456-7</p>
+                        <h2>FACTURA DE SERVICIOS PÚBLICOS</h2>
+                        <p><strong>N° ${factura.numero_factura}</strong> | Código: ${factura.codigo}</p>
+                    </div>
+                    
+                    <div class="info-section">
+                        <h3>Información del Cliente</h3>
+                        <p><strong>Nombre:</strong> ${cliente.nombre}</p>
+                        <p><strong>Cuenta:</strong> ${cliente.numero_cuenta}</p>
+                        <p><strong>Dirección:</strong> ${cliente.direccion}</p>
+                        <p><strong>Teléfono:</strong> ${cliente.telefono}</p>
+                        <p><strong>Tipo:</strong> ${cliente.tipo_usuario}</p>
+                        <p><strong>Estrato:</strong> ${cliente.estrato}</p>
+                    </div>
+                    
+                    <div class="info-section">
+                        <h3>Información de Facturación</h3>
+                        <p><strong>Período:</strong> ${factura.periodo}</p>
+                        <p><strong>Fecha Emisión:</strong> ${new Date(factura.fecha_emision).toLocaleDateString('es-CO')}</p>
+                        <p><strong>Estado:</strong> ${factura.estado}</p>
+                        <p><strong>Consumo Total:</strong> ${factura.consumo_total.toFixed(2)} m³</p>
+                    </div>
+                    
+                    <h3>Detalle de Servicios</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Servicio</th>
+                                <th>Cantidad</th>
+                                <th>Valor Unitario</th>
+                                <th>Subtotal</th>
+                                <th>Subsidio</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${factura.detalles.map(detalle => `
+                                <tr>
+                                    <td>${detalle.servicio_nombre}</td>
+                                    <td>${detalle.cantidad.toFixed(2)}</td>
+                                    <td>${formatearMoneda(detalle.valor_unitario)}</td>
+                                    <td>${formatearMoneda(detalle.subtotal)}</td>
+                                    <td>${formatearMoneda(detalle.subsidio)}</td>
+                                    <td><strong>${formatearMoneda(detalle.total)}</strong></td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                    
+                    <div class="total">
+                        <p>Subtotal: ${formatearMoneda(factura.subtotal)}</p>
+                        <p>Total Subsidios: ${formatearMoneda(factura.subsidio)}</p>
+                        <p><strong>TOTAL A PAGAR: ${formatearMoneda(factura.total)}</strong></p>
+                    </div>
+                    
+                    <div class="no-print" style="text-align: center; margin-top: 30px;">
+                        <button onclick="window.print()" style="padding: 10px 20px; font-size: 16px;">🖨️ Imprimir</button>
+                        <button onclick="window.close()" style="padding: 10px 20px; font-size: 16px; margin-left: 10px;">❌ Cerrar</button>
+                    </div>
+                    
+                    <script>
+                        function formatearMoneda(valor) {
+                            return new Intl.NumberFormat('es-CO', {
+                                style: 'currency',
+                                currency: 'COP',
+                                minimumFractionDigits: 0
+                            }).format(valor);
+                        }
+                    </script>
+                </body>
+                </html>
+            `);
+            
+            ventana.document.close();
+        }
+    </script>
+</body>
+</html>

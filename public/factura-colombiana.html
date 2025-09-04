@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factura Colombiana - Acueducto Asomielrodas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+            font-weight: 500;
+        }
+        
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .form-title {
+            text-align: center;
+            color: #2c5282;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #2c5282;
+        }
+        
+        select, input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .btn {
+            background: #2c5282;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+        }
+        
+        .btn:hover {
+            background: #2a4d7a;
+        }
+        
+        .btn-secondary {
+            background: #64748b;
+        }
+        
+        .btn-secondary:hover {
+            background: #475569;
+        }
+        
+        /* Estilos de la factura */
+        .factura {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: white;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            font-size: 10px;
+            line-height: 1.2;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border: 2px solid #5A2D82;
+            border-radius: 8px;
+        }
+        
+        /* Header principal */
+        .header-main {
+            display: flex;
+            padding: 15px;
+            border-bottom: 1px solid #000;
+        }
+        
+        .header-left {
+            flex: 1;
+            padding-right: 20px;
+        }
+        
+        .header-center {
+            width: 200px;
+            padding: 0 10px;
+        }
+        
+        .header-right {
+            width: 200px;
+        }
+        
+        /* Logo y empresa */
+        .logo-empresa {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        
+        .logo {
+            width: 50px;
+            height: 50px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .empresa-info {
+            flex: 1;
+        }
+        
+        .empresa-nombre {
+            font-size: 18px;
+            font-weight: 900;
+            color: #000;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+        
+        .empresa-detalles {
+            font-size: 9px;
+            line-height: 1.3;
+            color: #000;
+        }
+        
+        /* Bloques del centro */
+        .bloque-vigilado {
+            background: #f8f8f8;
+            border: 3px solid #5A2D82;
+            border-radius: 6px;
+            padding: 8px;
+            text-align: center;
+            font-size: 8px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            box-shadow: inset 0 0 0 1px #8B5A9F;
+        }
+        
+        .bloque-referencia {
+            border: 3px solid #5A2D82;
+            border-radius: 6px;
+            padding: 8px;
+            text-align: center;
+            margin-bottom: 10px;
+            background: #f8f8f8;
+            box-shadow: inset 0 0 0 1px #8B5A9F;
+        }
+        
+        .referencia-titulo {
+            font-size: 8px;
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+        
+        .referencia-numero {
+            font-size: 16px;
+            font-weight: bold;
+        }
+        
+        .bloque-codigo {
+            border: 3px solid #5A2D82;
+            border-radius: 6px;
+            padding: 8px;
+            text-align: center;
+            background: #f8f8f8;
+            box-shadow: inset 0 0 0 1px #8B5A9F;
+        }
+        
+        .codigo-titulo {
+            font-size: 8px;
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+        
+        .codigo-numero {
+            font-size: 10px;
+            font-weight: bold;
+        }
+        
+        /* Sección derecha - Cajas separadas horizontales */
+        .factura-boxes {
+            display: flex;
+            gap: 2px;
+            margin-bottom: 10px;
+        }
+        
+        .factura-mes {
+            background: #5A2D82;
+            color: white;
+            padding: 6px 8px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 9px;
+            border-radius: 4px;
+            flex: 1;
+        }
+        
+        .factura-servicios {
+            background: #5A2D82;
+            color: white;
+            padding: 6px 8px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 9px;
+            border-radius: 4px;
+            flex: 1;
+        }
+        
+        .numero-factura {
+            background: #5A2D82;
+            color: white;
+            padding: 8px 12px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 4px;
+            flex: 1.5;
+        }
+        
+        .saldo-pagar {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .saldo-titulo {
+            font-size: 12px;
+            font-weight: 900;
+            margin-bottom: 5px;
+            color: #000;
+        }
+        
+        .saldo-monto {
+            font-size: 26px;
+            font-weight: 900;
+            color: #5A2D82;
+            margin-bottom: 5px;
+        }
+        
+        .saldo-descuento {
+            font-size: 7px;
+            color: #666;
+        }
+        
+        .fechas-horizontal {
+            display: flex;
+            justify-content: space-between;
+            font-size: 7px;
+            line-height: 1.2;
+            gap: 5px;
+        }
+        
+        .fecha-item {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .lectura-horizontal {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-top: 10px;
+        }
+        
+        .lectura-horizontal .lectura-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 11px;
+        }
+        
+        .consumo-caja {
+            background-color: #5A2D82;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        
+        .fechas-info {
+            font-size: 8px;
+            line-height: 1.3;
+        }
+        
+        /* Sección de datos del usuario */
+        .datos-section {
+            display: flex;
+            padding: 15px;
+            border-bottom: 1px solid #000;
+        }
+        
+        .datos-usuario {
+            flex: 1;
+            padding-right: 20px;
+        }
+        
+        .datos-lectura {
+            width: 300px;
+        }
+        
+        .section-title {
+            font-size: 10px;
+            font-weight: 900;
+            margin-bottom: 8px;
+            color: #000;
+        }
+        
+        .usuario-nombre {
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+        
+        .usuario-tipo {
+            font-size: 9px;
+            margin-bottom: 8px;
+        }
+        
+        .uso-estrato {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+        
+        .uso-box, .numero-box {
+            border: 1px solid #000;
+            padding: 4px 8px;
+            font-size: 8px;
+        }
+        
+        .telefono-info {
+            font-size: 8px;
+            line-height: 1.3;
+        }
+        
+        /* Datos de lectura */
+        .lectura-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .lectura-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 9px;
+            margin-bottom: 3px;
+        }
+        
+        .lectura-label {
+            font-weight: bold;
+        }
+        
+        .consumo-destacado {
+            background: #5a1e82;
+            color: white;
+            padding: 8px;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        /* Gráficos */
+        .graficos-container {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+        }
+        
+        .grafico {
+            flex: 1;
+            border: 1px solid #ccc;
+            padding: 10px;
+            background: #f9f9f9;
+        }
+        
+        .grafico-titulo {
+            font-size: 8px;
+            text-align: center;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        .grafico-completo {
+            display: flex;
+            align-items: flex-end;
+            height: 60px;
+            margin-bottom: 5px;
+        }
+        
+        .eje-y {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 60px;
+            margin-right: 5px;
+            font-size: 8px;
+            color: #666;
+        }
+        
+        .barras-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: end;
+            height: 60px;
+            flex: 1;
+        }
+        
+        .barra {
+            width: 12px;
+            background: #3b82f6;
+            margin: 0 1px;
+        }
+        
+        .eje-x {
+            display: flex;
+            justify-content: space-around;
+            font-size: 8px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .promedio-info {
+            font-size: 7px;
+            text-align: center;
+            color: #666;
+        }
+        
+        /* Tabla de servicios */
+        .servicios-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0;
+        }
+        
+        .servicios-table th {
+            background: #F5F0FF;
+            color: #000;
+            border: 1px solid #000;
+            padding: 6px 4px;
+            text-align: center;
+            font-size: 8px;
+            font-weight: 900;
+        }
+        
+        .servicios-table td {
+            border: 1px solid #000;
+            padding: 4px;
+            text-align: right;
+            font-size: 8px;
+        }
+        
+        .servicios-table td:first-child {
+            text-align: left;
+        }
+        
+        .total-row {
+            background: #f8f8f8;
+            font-weight: bold;
+        }
+        
+        .total-final {
+            background: #5a1e82;
+            color: white;
+            font-weight: bold;
+            font-size: 10px;
+        }
+        
+        /* Sección de pago */
+        .pago-section {
+            display: flex;
+            padding: 15px;
+            border-bottom: 2px dashed #000;
+            font-size: 8px;
+        }
+        
+        .pago-caja {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #5A2D82;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-right: 10px;
+        }
+        
+        .pago-caja:last-child {
+            margin-right: 0;
+        }
+        
+        .pago-titulo {
+            font-weight: 900;
+            margin-bottom: 5px;
+            color: #000;
+        }
+        
+        /* Desprendible */
+        .desprendible {
+            padding: 15px;
+            display: flex;
+            gap: 20px;
+            font-size: 9px;
+        }
+        
+        .desprendible-left {
+            flex: 1;
+        }
+        
+        .desprendible-center {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .desprendible-right {
+            width: 150px;
+        }
+        
+        .codigo-barras {
+            width: 100%;
+            height: 40px;
+            background: repeating-linear-gradient(
+                90deg,
+                #000 0px,
+                #000 1px,
+                #fff 1px,
+                #fff 2px
+            );
+            margin: 10px 0;
+            position: relative;
+        }
+        
+        .codigo-barras::after {
+            content: '9 394167 258200 8';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 8px;
+            font-weight: bold;
+            color: #000;
+        }
+        
+        .barcode-lines {
+            display: flex;
+            height: 40px;
+            align-items: flex-end;
+            justify-content: center;
+        }
+        
+        .line {
+            height: 40px;
+            background-color: black;
+            margin-right: 1px;
+        }
+        
+        .line.thin {
+            width: 1px;
+        }
+        
+        .line.thick {
+            width: 3px;
+        }
+        
+        .barcode-number {
+            text-align: center;
+            font-size: 8px;
+            font-weight: bold;
+            margin-top: 5px;
+            color: #000;
+        }
+        
+        .texto-legal {
+            font-size: 6px;
+            line-height: 1.2;
+            text-align: justify;
+            margin-top: 15px;
+            color: #333;
+        }
+        
+        .logo-completo {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .gota-agua {
+            flex-shrink: 0;
+        }
+        
+        .texto-logo-desprendible {
+            text-align: left;
+        }
+        
+        .empresa-nombre-desprendible {
+            font-size: 8px;
+            font-weight: 900;
+            color: #000;
+            line-height: 1;
+        }
+        
+        .subtitulo-desprendible {
+            font-size: 6px;
+            color: #666;
+            line-height: 1;
+        }
+        
+        @media print {
+            body { background: white; padding: 0; }
+            .form-container { display: none; }
+            .factura { box-shadow: none; margin: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1 class="form-title">Generador de Facturas - Acueducto Asomielrodas</h1>
+        
+        <div class="form-group">
+            <label for="cliente">Seleccionar Cliente:</label>
+            <select id="cliente">
+                <option value="">-- Seleccione un cliente --</option>
+                <option value="abc-corp">ABC CORPORATION S.A.S</option>
+                <option value="empresa-rural">EMPRESA RURAL LTDA</option>
+                <option value="comercial-centro">COMERCIAL CENTRO</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="periodo">Período de Facturación:</label>
+            <input type="month" id="periodo" value="2025-07">
+        </div>
+        
+        <div class="form-group">
+            <label for="lectura-actual">Lectura Actual:</label>
+            <input type="number" id="lectura-actual" placeholder="Ej: 207">
+        </div>
+        
+        <div class="form-group">
+            <label for="lectura-anterior">Lectura Anterior:</label>
+            <input type="number" id="lectura-anterior" placeholder="Ej: 205">
+        </div>
+        
+        <button class="btn" onclick="generarFactura()">Generar Factura</button>
+        <button class="btn btn-secondary" onclick="limpiarDatos()">Limpiar Datos</button>
+        <button class="btn btn-secondary" onclick="imprimirFactura()">Imprimir</button>
+    </div>
+    
+    <div id="factura-container"></div>
+    
+    <script>
+        const clientes = {
+            'abc-corp': {
+                nombre: 'ABC CORPORATION S.A.S',
+                tipo: 'RURAL',
+                uso: 'Comercial',
+                estrato: 'Categoría Única',
+                telefono: '3001-8710',
+                ruta: '3001-8710'
+            },
+            'empresa-rural': {
+                nombre: 'EMPRESA RURAL LTDA',
+                tipo: 'RURAL',
+                uso: 'Comercial',
+                estrato: 'Categoría Única',
+                telefono: '3002-9821',
+                ruta: '3002-9821'
+            },
+            'comercial-centro': {
+                nombre: 'COMERCIAL CENTRO',
+                tipo: 'URBANO',
+                uso: 'Comercial',
+                estrato: 'Categoría Única',
+                telefono: '3003-1234',
+                ruta: '3003-1234'
+            }
+        };
+        
+        function generarFactura() {
+            const clienteId = document.getElementById('cliente').value;
+            const periodo = document.getElementById('periodo').value;
+            const lecturaActual = parseInt(document.getElementById('lectura-actual').value) || 207;
+            const lecturaAnterior = parseInt(document.getElementById('lectura-anterior').value) || 205;
+            
+            if (!clienteId || !periodo) {
+                alert('Por favor complete todos los campos obligatorios');
+                return;
+            }
+            
+            const cliente = clientes[clienteId];
+            const consumo = lecturaActual - lecturaAnterior;
+            const fechaActual = new Date();
+            const mesNombre = new Date(periodo).toLocaleDateString('es-ES', { month: 'long', year: 'numeric' }).toUpperCase();
+            
+            // Datos de consumo histórico para gráficos
+            const consumoHistorico = [35, 38, 32, 41, 39, 36, 42, consumo];
+            const meses = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago'];
+            
+            const facturaHTML = `
+                <div class="factura">
+                    <!-- Header Principal -->
+                    <div class="header-main">
+                        <div class="header-left">
+                            <div class="logo-empresa">
+                                <svg class="logo" viewBox="0 0 50 50">
+                                    <circle cx="25" cy="20" r="8" fill="#1e40af"/>
+                                    <path d="M25 28 C20 35, 30 35, 25 28 Z" fill="#10b981"/>
+                                    <circle cx="15" cy="35" r="4" fill="#06b6d4"/>
+                                    <circle cx="35" cy="35" r="4" fill="#06b6d4"/>
+                                </svg>
+                                <div class="empresa-info">
+                                    <div class="empresa-nombre">ACUEDUCTO ASOMIELRODAS</div>
+                                    <div class="empresa-detalles">
+                                        ENVIGADO, ANTIOQUIA<br>
+                                        info.asomielrodas@gmail.com<br>
+                                        NIT. 900.416.677-7<br>
+                                        Tel. 604-883063-30598110<br>
+                                        Fecha Factura ${fechaActual.toLocaleDateString('es-ES')}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="header-center">
+                            <div class="bloque-vigilado">
+                                Vigilado Superservicios<br>
+                                Públicos Domiciliarios
+                            </div>
+                            
+                            <div class="bloque-referencia">
+                                <div class="referencia-titulo">Referencia de Pago Electrónico:</div>
+                                <div class="referencia-numero">300537</div>
+                            </div>
+                            
+                            <div class="bloque-codigo">
+                                <div class="codigo-titulo">Código del Suscriptor</div>
+                                <div class="codigo-numero">3001-8710-3005-37</div>
+                            </div>
+                        </div>
+                        
+                        <div class="header-right">
+                             <div class="factura-boxes">
+                                 <div class="factura-mes">FACTURA DEL MES: ${mesNombre}</div>
+                                 <div class="factura-servicios">FACTURA DE SERVICIOS PÚBLICOS:</div>
+                                 <div class="numero-factura">2507305368</div>
+                             </div>
+                             
+                             <div class="saldo-pagar">
+                                 <div class="saldo-titulo">SALDO A PAGAR:</div>
+                                 <div class="saldo-monto">$258,200</div>
+                                 <div class="saldo-descuento">Después de Modi y Abonos</div>
+                             </div>
+                             
+                             <div class="fechas-horizontal">
+                                 <div class="fecha-item"><strong>CONSUMO DEL:</strong><br>DEL 01 AL 31 DE JUNIO</div>
+                                 <div class="fecha-item"><strong>Fecha de Pago Oportuno:</strong><br>22-JUL-2025</div>
+                                 <div class="fecha-item"><strong>Pague para evitar Suspensión:</strong><br>28-JUL-2025</div>
+                             </div>
+                         </div>
+                    </div>
+                    
+                    <!-- Datos del Usuario y Lectura -->
+                    <div class="datos-section">
+                        <div class="datos-usuario">
+                            <div class="section-title">Datos del usuario</div>
+                            <div class="usuario-nombre">ABC CORPORATION S.A.S</div>
+                            <div class="usuario-tipo">RURAL</div>
+                            
+                            <div class="uso-estrato">
+                                <div class="uso-box">Convención ${cliente.estrato} MARCA:</div>
+                                <div class="numero-box">Número:</div>
+                            </div>
+                            
+                            <div class="telefono-info">
+                                <strong>TELÉFONO:</strong> USO: ${cliente.uso} <strong>RUTA:</strong> ${cliente.ruta}
+                            </div>
+                        </div>
+                        
+                        <div class="datos-lectura">
+                            <div class="section-title">Datos del Consumo</div>
+                            <div class="lectura-horizontal">
+                                 <div class="lectura-item">
+                                     <span class="lectura-label">LECTURA ACTUAL:</span>
+                                     <span>307</span>
+                                 </div>
+                                 <div class="lectura-item">
+                                     <span class="lectura-label">LECTURA ANTERIOR:</span>
+                                     <span>265</span>
+                                 </div>
+                                 <div class="lectura-item">
+                                     <span class="lectura-label">CONSUMO (m3):</span>
+                                     <div class="consumo-caja">42 m3</div>
+                                 </div>
+                                 <div class="lectura-item">
+                                     <span>Lectura Correcta</span>
+                                 </div>
+                             </div>
+                            
+                            <div class="graficos-container">
+                                <div class="grafico">
+                                    <div class="grafico-titulo">Consumo Mensual M3</div>
+                                    <div class="grafico-completo">
+                                        <div class="eje-y">
+                                            <span>80</span>
+                                            <span>52</span>
+                                            <span>26</span>
+                                            <span>0</span>
+                                        </div>
+                                        <div class="barras-container">
+                                            <div class="barra" style="height: 35px;"></div>
+                                            <div class="barra" style="height: 45px;"></div>
+                                            <div class="barra" style="height: 30px;"></div>
+                                            <div class="barra" style="height: 52px;"></div>
+                                            <div class="barra" style="height: 40px;"></div>
+                                            <div class="barra" style="height: 42px;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="eje-x">
+                                        <span>Ene</span>
+                                        <span>Feb</span>
+                                        <span>Mar</span>
+                                        <span>Abr</span>
+                                        <span>May</span>
+                                        <span>Jun</span>
+                                    </div>
+                                    <div class="promedio-info">Promedio M3: 42</div>
+                                </div>
+                                
+                                <div class="grafico">
+                                    <div class="grafico-titulo">Consumo Mensual M3</div>
+                                    <div class="grafico-completo">
+                                        <div class="eje-y">
+                                            <span>80</span>
+                                            <span>52</span>
+                                            <span>26</span>
+                                            <span>0</span>
+                                        </div>
+                                        <div class="barras-container">
+                                            <div class="barra" style="height: 35px;"></div>
+                                            <div class="barra" style="height: 45px;"></div>
+                                            <div class="barra" style="height: 30px;"></div>
+                                            <div class="barra" style="height: 52px;"></div>
+                                            <div class="barra" style="height: 40px;"></div>
+                                            <div class="barra" style="height: 42px;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="eje-x">
+                                        <span>Ene</span>
+                                        <span>Feb</span>
+                                        <span>Mar</span>
+                                        <span>Abr</span>
+                                        <span>May</span>
+                                        <span>Jun</span>
+                                    </div>
+                                    <div class="promedio-info">Promedio M3: 42</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tabla de Servicios -->
+                    <table class="servicios-table">
+                        <thead>
+                            <tr>
+                                <th>DESCRIPCIÓN</th>
+                                <th>CANT.</th>
+                                <th>VR UNID O CUOTA</th>
+                                <th>COSTO</th>
+                                <th>INTERES</th>
+                                <th>(-) SUBSIDIO APORTES</th>
+                                <th>SUBTOTAL</th>
+                                <th>SALDO</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Cargo Fijo Acueducto</td>
+                                <td>13</td>
+                                <td>$16,574.26</td>
+                                <td>$215,465.38</td>
+                                <td>$0</td>
+                                <td>$74,069.76</td>
+                                <td>$72,209.38</td>
+                                <td>$72,209.38</td>
+                            </tr>
+                            <tr>
+                                <td>Consumo Acueducto Básico</td>
+                                <td>42 M3</td>
+                                <td>$3,703.04</td>
+                                <td>$155,527.68</td>
+                                <td>$0</td>
+                                <td>$74,069.76</td>
+                                <td>$81,457.92</td>
+                                <td>$81,457.92</td>
+                            </tr>
+                            <tr>
+                                <td>Consumo Acueducto Complementario</td>
+                                <td>0 M3</td>
+                                <td>$3,703.04</td>
+                                <td>$0.00</td>
+                                <td>$0</td>
+                                <td>$0.00</td>
+                                <td>$0.00</td>
+                                <td>$0.00</td>
+                            </tr>
+                            <tr>
+                                <td>Consumo Acueducto Suntuario</td>
+                                <td>0 M3</td>
+                                <td>$3,703.04</td>
+                                <td>$0.00</td>
+                                <td>$0</td>
+                                <td>$0.00</td>
+                                <td>$0.00</td>
+                                <td>$0.00</td>
+                            </tr>
+                            <tr class="total-row">
+                                <td>Subtotal Servicio de Acueducto</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td>$258,152.91</td>
+                                <td>$258,152.91</td>
+                            </tr>
+                            <tr>
+                                <td>Ajuste a la Centena</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td>$0.09</td>
+                                <td>$0.09</td>
+                            </tr>
+                            <tr>
+                                <td>Sobretasa Otros</td>
+                                <td>1</td>
+                                <td>$47.09</td>
+                                <td>$47.09</td>
+                                <td>$0.00</td>
+                                <td>$0.00</td>
+                                <td>$47.09</td>
+                                <td>$47.09</td>
+                            </tr>
+                            <tr>
+                                <td>Subtotal Otros</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td>$0.00</td>
+                                <td>$0.00</td>
+                                <td>$47.09</td>
+                                <td>$47.09</td>
+                            </tr>
+                            <tr class="total-final">
+                                <td colspan="7">TOTAL FACTURA LIQUIDACIÓN MES</td>
+                                <td>$258,200</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <!-- Sección de Pago -->
+                    <div class="pago-section">
+                        <div class="pago-caja">
+                            <div class="pago-titulo">ULTIMO PAGO REALIZADO</div>
+                            <div>Fecha: 25-JUN-2025</div>
+                            <div>Valor: $310,800</div>
+                        </div>
+                        
+                        <div class="pago-caja">
+                            <div class="pago-titulo">OBSERVACIONES Y ACLARACIONES:</div>
+                            <div>TRANSFERIR O CONSIGNAR A BANCOLOMBIA CUENTA AHORROS 019 740 486 51</div>
+                            <div>SE DEBE REPORTAR SIEMPRE EL PAGO AL WHATSAPP 301 598 11 84</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Desprendible -->
+                    <div class="desprendible">
+                        <div class="desprendible-left">
+                            <div><strong>FACTURA DEL MES:</strong> JULIO DE 2025</div>
+                            <div><strong>FACTURA DE COBRO:</strong> <span style="background: #5a1e82; color: white; padding: 2px 6px;">2507305368</span></div>
+                            <div><strong>CONSUMO DEL:</strong> DEL 01 AL 30 DE JUNIO</div>
+                            <div><strong>Datos del usuario:</strong> ${cliente.nombre}, ${cliente.tipo}</div>
+                        </div>
+                        
+                        <div class="desprendible-center">
+                            <div class="codigo-barras"></div>
+                            <div><strong>Código del Suscriptor:</strong> 3001-8710-3005-37</div>
+                            <div style="background: #5a1e82; color: white; padding: 8px; margin: 10px 0; font-weight: bold;">
+                                SALDO A PAGAR: $258,200
+                            </div>
+                            <div><strong>Pagar para evitar Suspensión:</strong> 28-JUL-2025</div>
+                        </div>
+                        
+                        <div class="desprendible-right">
+                            <div style="text-align: center;">
+                                <div class="logo-completo">
+                                    <div class="gota-agua">
+                                        <svg width="20" height="25" viewBox="0 0 20 25">
+                                            <path d="M10 0C10 0 0 10 0 15C0 20.5228 4.47715 25 10 25C15.5228 25 20 20.5228 20 15C20 10 10 0 10 0Z" fill="#4A90E2"/>
+                                            <circle cx="7" cy="12" r="2" fill="#87CEEB"/>
+                                            <circle cx="13" cy="16" r="1.5" fill="#B0E0E6"/>
+                                            <circle cx="10" cy="8" r="1" fill="white"/>
+                                        </svg>
+                                    </div>
+                                    <div class="texto-logo-desprendible">
+                                        <div class="empresa-nombre-desprendible">ACUEDUCTO ASOMIELRODAS</div>
+                                        <div class="subtitulo-desprendible">EMPRESA DE SERVICIOS PÚBLICOS</div>
+                                    </div>
+                                </div>
+                                <div style="font-size: 8px; font-weight: bold; margin-top: 5px;">
+                                    ENVIGADO, ANTIOQUIA<br>
+                                    NIT. 900.416.677-7
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="texto-legal">
+                        LA FACTURA PRESENTA SERVICIO DE ACUEDUCTO DE ACUERDO CON LAS TARIFAS VIGENTES ESTABLECIDAS POR LA CRA. LEY 142 DE 1994, LEY 689 DE 2001 Y DECRETO 1077 DE 2015. LA FIRMA MECÁNICA TIENE VALIDEZ PARA TODOS LOS EFECTOS LEGALES. REPRESENTANTE LEGAL: MARÍA ELENA MESA ARANGO. PARA CUALQUIER RECLAMO O CONSULTA, COMUNÍQUESE CON NOSOTROS A TRAVÉS DE LOS CANALES DE ATENCIÓN AL CLIENTE.
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('factura-container').innerHTML = facturaHTML;
+        }
+        
+        function limpiarDatos() {
+            document.getElementById('cliente').value = '';
+            document.getElementById('periodo').value = '';
+            document.getElementById('lectura-actual').value = '';
+            document.getElementById('lectura-anterior').value = '';
+            document.getElementById('factura-container').innerHTML = '';
+        }
+        
+        function imprimirFactura() {
+            if (!document.getElementById('factura-container').innerHTML) {
+                alert('Primero debe generar una factura');
+                return;
+            }
+            window.print();
+        }
+    </script>
+</body>
+</html>

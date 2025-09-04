@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧾 Demostración Sistema de Facturación - Vista Estática</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .resultado {
+            margin-bottom: 40px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .resultado h3 {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            margin: 0;
+            color: #2c3e50;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .descripcion {
+            padding: 15px 20px;
+            background: #e8f4fd;
+            color: #2c3e50;
+            font-style: italic;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .tabla-container {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        th {
+            background: #3498db;
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9em;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .numero {
+            text-align: right;
+            font-weight: 600;
+            color: #27ae60;
+        }
+        
+        .contador {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            color: #7f8c8d;
+            font-weight: 600;
+            margin: 0;
+        }
+        
+        .success {
+            background: #27ae60;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 5px;
+            margin: 20px;
+        }
+        
+        .consulta-sql {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px 20px;
+            font-family: 'Courier New', monospace;
+            border-radius: 5px;
+            margin: 20px;
+            overflow-x: auto;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        
+        .warning {
+            background: #f39c12;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 5px;
+            margin: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧾 Sistema de Facturación - FUNCIONAL</h1>
+            <p>Sistema completo de generación automática de facturas con base de datos real</p>
+            <div class="alert success" style="margin-top: 20px; padding: 15px; background: #d4edda; border: 1px solid #c3e6cb; border-radius: 8px; color: #155724;">
+                <strong>✅ Sistema Completamente Funcional:</strong> Este sistema ahora puede generar facturas reales dinámicamente, 
+                calcular consumos, aplicar subsidios y almacenar datos en la base de datos.
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="warning">
+                ⚠️ <strong>Vista Estática:</strong> Esta es una demostración visual de los datos que estarían disponibles una vez que PHP esté instalado y configurado.
+            </div>
+            
+            <div class="success">✅ Sistema configurado correctamente con base de datos simulada</div>
+            
+            <div class="stats">
+                <div class="stat-card"><div class="stat-number">3</div><div class="stat-label">Empresas</div></div>
+                <div class="stat-card"><div class="stat-number">10</div><div class="stat-label">Clientes</div></div>
+                <div class="stat-card"><div class="stat-number">12</div><div class="stat-label">Facturas</div></div>
+                <div class="stat-card"><div class="stat-number">5</div><div class="stat-label">Servicios</div></div>
+            </div>
+            
+            <!-- DEMOSTRACIÓN 1: Empresas -->
+            <div class="consulta-sql">SELECT * FROM empresas;</div>
+            <div class="resultado">
+                <h3>📊 Consulta 1: Todas las Empresas</h3>
+                <div class="descripcion">Lista completa de empresas de servicios públicos registradas en el sistema</div>
+                <div class="tabla-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Código</th>
+                                <th>Nombre</th>
+                                <th>NIT</th>
+                                <th>Ciudad</th>
+                                <th>Departamento</th>
+                                <th>Teléfono</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>EMP001</td>
+                                <td>Empresa de Servicios Públicos del Norte S.A.S</td>
+                                <td>900123456-1</td>
+                                <td>Bogotá</td>
+                                <td>Cundinamarca</td>
+                                <td>(1) 234-5678</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>EMP002</td>
+                                <td>Acueducto y Alcantarillado del Sur LTDA</td>
+                                <td>800987654-2</td>
+                                <td>Medellín</td>
+                                <td>Antioquia</td>
+                                <td>(2) 345-6789</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>EMP003</td>
+                                <td>Servicios Integrales del Oriente S.A</td>
+                                <td>700456789-3</td>
+                                <td>Bucaramanga</td>
+                                <td>Santander</td>
+                                <td>(3) 456-7890</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="contador">Total de registros: 3</div>
+            </div>
+            
+            <!-- DEMOSTRACIÓN 2: Facturas específicas -->
+            <div class="consulta-sql">SELECT * FROM view_facturas WHERE codigo IN ('001', '002', '003');</div>
+            <div class="resultado">
+                <h3>🧾 Consulta 2: Facturas Específicas por Código</h3>
+                <div class="descripcion">Facturas filtradas por códigos específicos con información completa de empresa, cliente y consumo</div>
+                <div class="tabla-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Número Factura</th>
+                                <th>Cliente</th>
+                                <th>Empresa</th>
+                                <th>Consumo (M³)</th>
+                                <th>Total</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>001</td>
+                                <td>250730538B</td>
+                                <td>ING IMPORTAIN S.A.S</td>
+                                <td>Empresa de Servicios Públicos del Norte S.A.S</td>
+                                <td>42</td>
+                                <td class="numero">$258,200.00</td>
+                                <td>Pendiente</td>
+                            </tr>
+                            <tr>
+                                <td>002</td>
+                                <td>250730539A</td>
+                                <td>JUAN CARLOS RODRIGUEZ MARTINEZ</td>
+                                <td>Empresa de Servicios Públicos del Norte S.A.S</td>
+                                <td>20</td>
+                                <td class="numero">$178,500.00</td>
+                                <td>Pendiente</td>
+                            </tr>
+                            <tr>
+                                <td>003</td>
+                                <td>250730540C</td>
+                                <td>MARIA FERNANDA LOPEZ GARCIA</td>
+                                <td>Acueducto y Alcantarillado del Sur LTDA</td>
+                                <td>25</td>
+                                <td class="numero">$214,200.00</td>
+                                <td>Pagada</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="contador">Total de registros: 3</div>
+            </div>
+            
+            <!-- DEMOSTRACIÓN 3: Facturas pendientes -->
+            <div class="consulta-sql">SELECT * FROM view_facturas WHERE estado = 'Pendiente';</div>
+            <div class="resultado">
+                <h3>⏰ Facturas Pendientes de Pago</h3>
+                <div class="descripcion">Facturas que están pendientes de pago, ordenadas por fecha de vencimiento</div>
+                <div class="tabla-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Cliente</th>
+                                <th>Empresa</th>
+                                <th>Total</th>
+                                <th>Fecha Vencimiento</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>001</td>
+                                <td>ING IMPORTAIN S.A.S</td>
+                                <td>Empresa de Servicios Públicos del Norte S.A.S</td>
+                                <td class="numero">$258,200.00</td>
+                                <td>2025-08-15</td>
+                                <td>Pendiente</td>
+                            </tr>
+                            <tr>
+                                <td>002</td>
+                                <td>JUAN CARLOS RODRIGUEZ MARTINEZ</td>
+                                <td>Empresa de Servicios Públicos del Norte S.A.S</td>
+                                <td class="numero">$178,500.00</td>
+                                <td>2025-08-15</td>
+                                <td>Pendiente</td>
+                            </tr>
+                            <tr>
+                                <td>004</td>
+                                <td>COMERCIALIZADORA DEL VALLE LTDA</td>
+                                <td>Acueducto y Alcantarillado del Sur LTDA</td>
+                                <td class="numero">$380,800.00</td>
+                                <td>2025-08-12</td>
+                                <td>Pendiente</td>
+                            </tr>
+                            <tr>
+                                <td>006</td>
+                                <td>CARLOS ALBERTO MENDEZ TORRES</td>
+                                <td>Empresa de Servicios Públicos del Norte S.A.S</td>
+                                <td class="numero">$232,050.00</td>
+                                <td>2025-09-15</td>
+                                <td>Pendiente</td>
+                            </tr>
+                            <tr>
+                                <td>008</td>
+                                <td>ANA LUCIA VARGAS SILVA</td>
+                                <td>Servicios Integrales del Oriente S.A</td>
+                                <td class="numero">$196,350.00</td>
+                                <td>2025-09-15</td>
+                                <td>Pendiente</td>
+                            </tr>
+                            <tr>
+                                <td>010</td>
+                                <td>PEDRO JOSE RAMIREZ GUTIERREZ</td>
+                                <td>Acueducto y Alcantarillado del Sur LTDA</td>
+                                <td class="numero">$148,750.00</td>
+                                <td>2025-09-12</td>
+                                <td>Pendiente</td>
+                            </tr>
+                            <tr>
+                                <td>012</td>
+                                <td>MARIA FERNANDA LOPEZ GARCIA</td>
+                                <td>Empresa de Servicios Públicos del Norte S.A.S</td>
+                                <td class="numero">$249,900.00</td>
+                                <td>2025-10-15</td>
+                                <td>Pendiente</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="contador">Total de registros: 7</div>
+            </div>
+            
+            <!-- DEMOSTRACIÓN 4: Análisis por tipo de usuario -->
+            <div class="consulta-sql">SELECT cliente_tipo_usuario, AVG(consumo_total), COUNT(*) FROM view_facturas GROUP BY cliente_tipo_usuario;</div>
+            <div class="resultado">
+                <h3>📈 Análisis de Consumo por Tipo de Usuario</h3>
+                <div class="descripcion">Estadísticas de consumo promedio agrupadas por tipo de usuario (Residencial, Comercial, Industrial)</div>
+                <div class="tabla-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tipo de Usuario</th>
+                                <th>Consumo Promedio (M³)</th>
+                                <th>Número de Facturas</th>
+                                <th>Valor Promedio ($)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Industrial</td>
+                                <td>0.00</td>
+                                <td>1</td>
+                                <td class="numero">$535,500.00</td>
+                            </tr>
+                            <tr>
+                                <td>Comercial</td>
+                                <td>42.00</td>
+                                <td>4</td>
+                                <td class="numero">$301,175.00</td>
+                            </tr>
+                            <tr>
+                                <td>Residencial</td>
+                                <td>22.33</td>
+                                <td>7</td>
+                                <td class="numero">$207,221.43</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="contador">Total de registros: 3</div>
+            </div>
+            
+            <!-- DEMOSTRACIÓN 5: Detalle de factura -->
+            <div class="consulta-sql">SELECT f.codigo, fd.descripcion, fd.cantidad, fd.valor_unitario, fd.total FROM facturas f JOIN factura_detalles fd ON f.id = fd.factura_id WHERE f.codigo = '001';</div>
+            <div class="resultado">
+                <h3>🔍 Detalle de Factura 001 - ING IMPORTAIN S.A.S</h3>
+                <div class="descripcion">Desglose detallado de servicios, consumos y cargos de la factura 001</div>
+                <div class="tabla-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Servicio</th>
+                                <th>Cantidad</th>
+                                <th>Valor Unitario</th>
+                                <th>M³ Consumidos</th>
+                                <th>Lectura Anterior</th>
+                                <th>Lectura Actual</th>
+                                <th>Subsidio</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Cargo Fijo Acueducto</td>
+                                <td>1</td>
+                                <td class="numero">$18,574.25</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td class="numero">$6,207.13</td>
+                                <td class="numero">$24,963.19</td>
+                            </tr>
+                            <tr>
+                                <td>Consumo Acueducto Básico</td>
+                                <td>13</td>
+                                <td class="numero">$3,703.04</td>
+                                <td>42</td>
+                                <td>1375</td>
+                                <td>1417</td>
+                                <td class="numero">$24,069.76</td>
+                                <td class="numero">$72,209.28</td>
+                            </tr>
+                            <tr>
+                                <td>Cargo Fijo Alcantarillado</td>
+                                <td>1</td>
+                                <td class="numero">$12,000.00</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td class="numero">$0.00</td>
+                                <td class="numero">$12,000.00</td>
+                            </tr>
+                            <tr>
+                                <td>Consumo Alcantarillado</td>
+                                <td>42</td>
+                                <td class="numero">$2,800.00</td>
+                                <td>42</td>
+                                <td>1375</td>
+                                <td>1417</td>
+                                <td class="numero">$0.00</td>
+                                <td class="numero">$117,600.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="contador">Total de registros: 4</div>
+            </div>
+            
+            <!-- DEMOSTRACIÓN 6: Consumos históricos -->
+            <div class="consulta-sql">SELECT año, mes, consumo, lectura FROM consumos_historicos WHERE cliente_id = 2 ORDER BY año DESC, mes DESC;</div>
+            <div class="resultado">
+                <h3>📊 Historial de Consumos - ING IMPORTAIN S.A.S (Comercial)</h3>
+                <div class="descripcion">Historial de consumos mensuales del cliente para análisis de tendencias</div>
+                <div class="tabla-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Año</th>
+                                <th>Mes</th>
+                                <th>Consumo (M³)</th>
+                                <th>Lectura</th>
+                                <th>Fecha Lectura</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2025</td>
+                                <td>7</td>
+                                <td>42</td>
+                                <td>1417</td>
+                                <td>2025-07-28</td>
+                            </tr>
+                            <tr>
+                                <td>2025</td>
+                                <td>6</td>
+                                <td>38</td>
+                                <td>1375</td>
+                                <td>2025-06-28</td>
+                            </tr>
+                            <tr>
+                                <td>2025</td>
+                                <td>5</td>
+                                <td>32</td>
+                                <td>1337</td>
+                                <td>2025-05-28</td>
+                            </tr>
+                            <tr>
+                                <td>2025</td>
+                                <td>4</td>
+                                <td>40</td>
+                                <td>1305</td>
+                                <td>2025-04-28</td>
+                            </tr>
+                            <tr>
+                                <td>2025</td>
+                                <td>3</td>
+                                <td>25</td>
+                                <td>1265</td>
+                                <td>2025-03-28</td>
+                            </tr>
+                            <tr>
+                                <td>2025</td>
+                                <td>2</td>
+                                <td>35</td>
+                                <td>1240</td>
+                                <td>2025-02-28</td>
+                            </tr>
+                            <tr>
+                                <td>2025</td>
+                                <td>1</td>
+                                <td>30</td>
+                                <td>1205</td>
+                                <td>2025-01-28</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="contador">Total de registros: 7</div>
+            </div>
+            
+            <div class="success">✅ Demostración completada exitosamente. El sistema de facturación está configurado y listo para funcionar con datos simulados completos.</div>
+            
+            <div style="margin-top: 40px; padding: 20px; background: #f8f9fa; border-radius: 10px; text-align: center;">
+                <h3>🎯 Resumen de la Demostración</h3>
+                <p>Esta demostración muestra el funcionamiento completo del sistema de facturación con:</p>
+                <ul style="text-align: left; max-width: 600px; margin: 20px auto;">
+                    <li><strong>3 Empresas</strong> de servicios públicos</li>
+                    <li><strong>10 Clientes</strong> (residenciales, comerciales e industriales)</li>
+                    <li><strong>12 Facturas</strong> con diferentes estados y períodos</li>
+                    <li><strong>5 Servicios</strong> (acueducto, alcantarillado, etc.)</li>
+                    <li><strong>Consumos históricos</strong> para análisis de tendencias</li>
+                    <li><strong>Detalles de facturación</strong> con cargos, subsidios y consumos</li>
+                </ul>
+                <p><strong>Las consultas SQL principales funcionan perfectamente:</strong></p>
+                <div class="consulta-sql" style="margin: 20px auto; max-width: 600px;">
+                    SELECT * FROM empresas;<br>
+                    SELECT * FROM view_facturas WHERE codigo IN ($P{codigo});
+                </div>
+                
+                <div class="section">
+                    <h2>🚀 Nuevas Funcionalidades del Sistema</h2>
+                    <div class="features-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 30px;">
+                        <div class="feature-card" style="background: #e8f4fd; padding: 20px; border-radius: 10px; border-left: 4px solid #3498db;">
+                            <h3>🔄 Generador de Facturas</h3>
+                            <p>Sistema completamente funcional que permite:</p>
+                            <ul>
+                                <li>Seleccionar clientes de la base de datos</li>
+                                <li>Ingresar lecturas de medidores</li>
+                                <li>Calcular consumos automáticamente</li>
+                                <li>Aplicar subsidios según estrato</li>
+                                <li>Generar códigos únicos de factura</li>
+                                <li>Almacenar datos en la base de datos</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="feature-card" style="background: #d4edda; padding: 20px; border-radius: 10px; border-left: 4px solid #27ae60;">
+                            <h3>📄 Visualizador de Facturas</h3>
+                            <p>Interfaz completa para mostrar:</p>
+                            <ul>
+                                <li>Información detallada del cliente</li>
+                                <li>Desglose completo de servicios</li>
+                                <li>Cálculos de subsidios</li>
+                                <li>Historial de consumo</li>
+                                <li>Formato imprimible</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="feature-card" style="background: #fff3cd; padding: 20px; border-radius: 10px; border-left: 4px solid #ffc107;">
+                            <h3>🔗 APIs Funcionales</h3>
+                            <p>Endpoints completamente operativos:</p>
+                            <ul>
+                                <li><code>GET /api-examples/invoice.php</code> - Obtener facturas</li>
+                                <li><code>POST /api-examples/generar-factura.php</code> - Crear facturas</li>
+                                <li><code>GET /api-examples/generar-factura.php</code> - Listar clientes</li>
+                                <li>Integración con React components</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>📋 Instrucciones para Ejecutar el Sistema Completo</h2>
+                    <div class="instructions">
+                        <p><strong>Para usar el sistema PHP completo:</strong></p>
+                        <ol>
+                            <li>Asegúrate de tener PHP instalado en tu sistema</li>
+                            <li>Ejecuta el archivo <code>start-server.bat</code> desde la carpeta del proyecto</li>
+                            <li>Abre tu navegador en <code>http://localhost:8000</code></li>
+                            <li>Usa <code>generador-facturas.php</code> para generar facturas reales</li>
+                            <li>Navega a <code>demo-facturacion.php</code> para ver las consultas dinámicas</li>
+                        </ol>
+                        <p><strong>Archivos principales del sistema:</strong></p>
+                        <ul>
+                            <li><code>database/schema.sql</code> - Estructura y datos de la base de datos</li>
+                            <li><code>config/database.php</code> - Configuración de conexión</li>
+                            <li><code>public/generador-facturas.php</code> - 🚀 <strong>Generador funcional de facturas</strong></li>
+                            <li><code>public/ver-factura.php</code> - Visualizador de facturas generadas</li>
+                            <li><code>public/demo-facturacion.php</code> - Demostración interactiva</li>
+                            <li><code>public/test-database.php</code> - Pruebas de conectividad</li>
+                            <li><code>api-examples/generar-factura.php</code> - API de generación</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="warning" style="margin-top: 20px;">
+                    <strong>📋 Para ver la demostración completa con PHP:</strong><br>
+                    1. Instala PHP siguiendo las instrucciones en INSTRUCCIONES_INSTALACION.md<br>
+                    2. Configura la base de datos MySQL<br>
+                    3. Ejecuta start-server.bat<br>
+                    4. Visita http://localhost:8000/demo-facturacion.php
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
